@@ -1,17 +1,14 @@
-<script setup lang="ts">
-import { Bot, User } from 'lucide-vue-next'
-
-defineProps<{
-  message: string
-  isAssistant: boolean
-}>()
-</script>
-
 <template>
   <div class="message-item" :class="{ 'assistant': isAssistant }">
     <div class="avatar">
-      <Bot v-if="isAssistant" :size="18" />
-      <User v-else :size="18" />
+      <svg v-if="isAssistant" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      <svg v-else xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
     </div>
     <div class="message-content">
       <p>{{ message }}</p>
@@ -19,17 +16,29 @@ defineProps<{
   </div>
 </template>
 
+<script setup lang="ts">
+defineProps({
+  message: {
+    type: String,
+    required: true
+  },
+  isAssistant: {
+    type: Boolean,
+    default: false
+  }
+})
+</script>
+
 <style scoped lang="scss">
 .message-item {
   display: flex;
   gap: 12px;
-  
   &.assistant {
-    flex-direction: row;
+    flex-direction: flex-start;
   }
-  
   &:not(.assistant) {
-    flex-direction: row-reverse;
+    flex-direction: flex-end;
+    align-items: flex-end;
   }
 }
 
@@ -40,36 +49,33 @@ defineProps<{
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  & svg {
+    width: 18px;
+    height: 18px;
+  }
 }
 
 .assistant .avatar {
-  background-color: var(--color-primary);
-  color: #fff;
-}
-
-.message-item:not(.assistant) .avatar {
-  background-color: var(--color-secondary);
+  background-color: #165DFF;
   color: #fff;
 }
 
 .message-content {
-  max-width: 80%;
+  max-width: 70%;
   padding: 8px 12px;
   border-radius: 8px;
   font-size: 14px;
   line-height: 1.5;
-  word-break: break-word;
 }
 
 .assistant .message-content {
   background-color: #EBF3FF;
-  color: var(--color-text-primary);
+  color: #1D2129;
   border-top-left-radius: 0;
 }
 
-.message-item:not(.assistant) .message-content {
-  background-color: var(--color-primary);
+:not(.assistant) .message-content {
+  background-color: #165DFF;
   color: #fff;
   border-top-right-radius: 0;
 }
